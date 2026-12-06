@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#070604" />
+  <title>ARIYAN VIP ENGINE · Web Console</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-stripes" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-a" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-b" aria-hidden="true"></div>
+
+  <main class="shell">
+    <header class="card top-card">
+      <div class="avatar" aria-hidden="true">
+        <svg viewBox="0 0 64 64">
+          <defs>
+            <linearGradient id="ag" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f0c94a" />
+              <stop offset="1" stop-color="#38e0d0" />
+            </linearGradient>
+          </defs>
+          <circle cx="32" cy="32" r="29" fill="#0b0f0e" stroke="url(#ag)" stroke-width="2" />
+          <path d="M14 38 32 18l18 20-9-2-9 10-9-10-9 2Z" fill="none" stroke="url(#ag)" stroke-width="2.2" stroke-linejoin="round" />
+          <circle cx="32" cy="34" r="4" fill="#f0c94a" />
+        </svg>
+      </div>
+
+      <span class="pill pill-gold">VIP ULTRA</span>
+      <span class="pill pill-cyan"><span class="sign-arrow">→]</span> 24/7 ONLINE</span>
+
+      <div class="pro-badge" aria-label="PRO">
+        <span class="pro-ring"></span>
+        <span class="pro-text">PRO</span>
+      </div>
+
+      <span class="run-chip">
+        <span id="runDot" class="dot"></span>
+        <span id="runLabel">Idle</span> · <span id="runTime">00:00</span>
+      </span>
+
+      <button id="plansBtn" class="chip" type="button">VIP PLANS</button>
+
+      <span id="userChip" class="user-chip hidden">👤 <span id="userName">guest</span></span>
+      <button id="signOutBtn" class="chip hidden" type="button">Sign out</button>
+    </header>
+
+    <section class="card engine-card">
+      <div class="engine-head">
+        <span class="flag">🇧🇩</span>
+        <span class="engine-title">VIP ENGINE · ARIYAN-J5<span class="fade">…</span></span>
+        <span class="flag">🇮🇳</span>
+        <span class="shield" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 2 21 5.5v6c0 5.2-3.9 9-9 10.5-5.1-1.5-9-5.3-9-10.5v-6L12 2Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 12.2l2.4 2.4 4.6-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="engine-timer"><span class="dot dot-green"></span> <span id="engineTime">00:00:00</span></span>
+      </div>
+      <div class="engine-actions">
+        <button class="chip" type="button" data-send="1">Input 1</button>
+        <button class="chip" type="button" data-send="2">Input 2</button>
+        <button class="chip" type="button" id="enterBtn">← Enter</button>
+        <button class="chip" type="button" id="clearBtn">Clear</button>
+        <button class="chip" type="button" id="floatBtn">Floating Window</button>
+      </div>
+    </section>
+
+    <section id="termCard" class="card term-card">
+      <div id="termDrag" class="term-head">
+        <span class="mac-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="term-title">VIP ROYAL LIGHTING</span>
+        <span class="term-online">ONLINE</span>
+        <span class="term-icons" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 5v14" stroke="currentColor" stroke-width="1.6"/></svg>
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </span>
+      </div>
+
+      <div id="terminal" class="terminal" role="log" aria-live="polite"></div>
+      <div class="watermark" aria-hidden="true"><span>A9X</span><i></i></div>
+
+      <div class="term-controls">
+        <button id="startBtn" class="ctrl ctrl-start" type="button"><span class="ico">▶</span> START VIP</button>
+        <button id="stopBtn" class="ctrl ctrl-stop" type="button"><span class="ico">■</span> STOP</button>
+        <button id="restartBtn" class="ctrl ctrl-restart" type="button"><span class="ico">⟳</span> RESTART</button>
+      </div>
+
+      <form id="cmdForm" class="cmd-row" autocomplete="off">
+        <span class="prompt" aria-hidden="true">&gt;</span>
+        <input id="cmdInput" name="cmd" type="text" placeholder="Enter command…" autocomplete="off" spellcheck="false" />
+        <button id="sendBtn" class="send" type="submit" aria-label="Send">➤</button>
+      </form>
+    </section>
+
+    <section id="editorCard" class="card editor-card hidden">
+      <div class="editor-head">
+        <div>
+          <p class="eyebrow">PYTHON SOURCE</p>
+          <h2>main.py</h2>
+        </div>
+        <div class="editor-actions">
+          <button id="loadDemoBtn" class="chip" type="button">Load demo</button>
+          <label class="chip file-chip" for="fileInput">Load .py
+            <input id="fileInput" type="file" accept=".py,.txt" hidden />
+          </label>
+          <button id="runCodeBtn" class="chip chip-gold" type="button">▶ Run code</button>
+          <button id="closeEditorBtn" class="chip" type="button">✕</button>
+        </div>
+      </div>
+      <textarea id="codeEditor" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>
+      <p class="editor-note">
+        Runs fully in your browser with <code>Pyodide</code> · no server needed.
+      </p>
+    </section>
+
+    <button id="editorToggle" class="editor-toggle" type="button">&lt;/&gt; Python code</button>
+
+    <footer class="footer">
+      <span>ARIYAN VIP ENGINE · Web Console</span>
+      <span class="muted">static 24/7 hosting · runs in your browser</span>
+    </footer>
+  </main>
+
+  <!-- login -->
+  <div id="loginScreen" class="login-screen hidden" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="login-card">
+      <div class="login-logo" aria-hidden="true">
+        <svg viewBox="0 0 64 64">
+          <defs>
+            <linearGradient id="ag-login" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f0c94a" />
+              <stop offset="1" stop-color="#38e0d0" />
+            </linearGradient>
+          </defs>
+          <circle cx="32" cy="32" r="29" fill="#0b0f0e" stroke="url(#ag-login)" stroke-width="2" />
+          <path d="M14 38 32 18l18 20-9-2-9 10-9-10-9 2Z" fill="none" stroke="url(#ag-login)" stroke-width="2.2" stroke-linejoin="round" />
+          <circle cx="32" cy="34" r="4" fill="#f0c94a" />
+        </svg>
+      </div>
+      <p class="eyebrow">ARIYAN · VIP ENGINE</p>
+      <h2 id="loginTitle">Welcome back</h2>
+      <p class="muted" id="loginSub">Sign in to open the VIP console</p>
+
+      <div class="login-tabs" role="tablist">
+        <button id="tabUser" class="login-tab active" type="button" role="tab" aria-selected="true">User</button>
+        <button id="tabAdmin" class="login-tab" type="button" role="tab" aria-selected="false">Admin</button>
+      </div>
+
+      <form id="loginForm">
+        <label class="field" id="loginUserField">
+          <span id="loginUserLabel">Username</span>
+          <input id="loginUser" class="input" type="text" autocomplete="username" placeholder="e.g. glory" />
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <div class="input-wrap">
+            <input id="loginPassword" class="input" type="password" autocomplete="current-password" />
+            <button id="togglePassword" class="ghost small" type="button">SHOW</button>
+          </div>
+        </label>
+        <button class="btn-gold btn-block" type="submit" id="loginBtn">Sign In</button>
+        <button id="loginRegisterBtn" class="btn-block btn-ghost" type="button">Create account</button>
+        <p id="loginError" class="form-error" role="alert"></p>
+      </form>
+
+      <div id="adminHint" class="login-hint">
+        <span class="pill pill-gold">ADMIN</span>
+        <span>Username <b>PrimeOrpon</b> · Password <b>PrimeOrpon</b></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIP plans -->
+  <div id="plansModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="plansTitle">
+    <div class="modal-card plans-card">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">VIP PLANS</p>
+          <h2 id="plansTitle">Choose your VIP</h2>
+        </div>
+        <button id="plansClose" class="ghost" type="button" aria-label="Close">✕</button>
+      </div>
+      <p class="muted">Normal users buy VIP via Telegram. After payment you receive a VIP key — enter it below to unlock the engine.</p>
+      <div class="plans-list" id="plansList">
+        <div class="plan-card">
+          <div class="plan-head">
+            <span class="plan-name">👑 VIP ULTRA</span>
+            <span class="plan-price">Lifetime</span>
+          </div>
+          <ul class="plan-feats">
+            <li>Unlimited VIP console access</li>
+            <li>Priority engine · VIP ULTRA badge</li>
+            <li>Early access to new features</li>
+          </ul>
+          <button class="btn-gold btn-block" type="button" onclick="window.open('https://t.me/HG_CHEAT_VIP', '_blank', 'noopener')">Buy VIP ULTRA · via Telegram</button>
+        </div>
+        <div class="plan-card">
+          <div class="plan-head">
+            <span class="plan-name">💎 VIP ROYAL</span>
+            <span class="plan-price">1 Month</span>
+          </div>
+          <ul class="plan-feats">
+            <li>Full VIP console access</li>
+            <li>Full feature set</li>
+            <li>Monthly key renewal</li>
+          </ul>
+          <button class="btn-gold btn-block" type="button" onclick="window.open('https://t.me/HG_CHEAT_VIP', '_blank', 'noopener')">Buy VIP ROYAL · via Telegram</button>
+        </div>
+        <div class="plan-card">
+          <div class="plan-head">
+            <span class="plan-name">⚡ VIP PRO</span>
+            <span class="plan-price">7 Days</span>
+          </div>
+          <ul class="plan-feats">
+            <li>VIP console access</li>
+            <li>Limited feature set</li>
+            <li>Key renewal every 7 days</li>
+          </ul>
+          <button class="btn-gold btn-block" type="button" onclick="window.open('https://t.me/HG_CHEAT_VIP', '_blank', 'noopener')">Buy VIP PRO · via Telegram</button>
+        </div>
+      </div>
+      <div class="vip-key-row">
+        <input id="vipKey" class="input" type="text" placeholder="VIP key (ARIYAN-XXXXXX)" autocomplete="off" />
+        <button id="vipKeyBtn" class="btn-gold" type="button">Verify</button>
+      </div>
+      <p id="vipKeyStatus" class="form-error"></p>
+      <a class="btn-block btn-telegram" href="https://t.me/HG_CHEAT_VIP" target="_blank" rel="noopener">Buy VIP on Telegram @HG_CHEAT_VIP</a>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
